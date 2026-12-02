@@ -1,0 +1,98 @@
+/* Komponentstilar från designsystemet Starkaste (components/bundle.css). */
+/* Lägesvariabler: samma komponenter, olika röst. Lerumsboxen-temat byter till typsnitten från dagens app. */
+:root {
+  --st-display: var(--font-display); --st-display-weight: 800; --st-display-stretch: 112%; --st-display-case: none;
+  --st-body: var(--font-body); --st-ui: var(--font-body); --st-ui-weight: 600;
+}
+[data-theme="lerumsboxen"] {
+  --st-display: var(--font-lbx-display); --st-display-weight: 400; --st-display-stretch: 100%; --st-display-case: uppercase;
+  --st-body: var(--font-lbx-body); --st-ui: var(--font-lbx-ui); --st-ui-weight: 600;
+}
+
+
+/* Knapp */
+.st-btn { font-family: var(--st-ui); font-weight: var(--st-ui-weight); font-size: 15px; line-height: 1; height: 44px; padding: 0 var(--space-5);
+  border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
+[data-theme="lerumsboxen"] .st-btn { text-transform: uppercase; letter-spacing: .04em; font-size: 16px; }
+.st-btn-sm { height: 34px; padding: 0 var(--space-4); font-size: 14px; }
+.st-btn-block { width: 100%; }
+.st-btn-primary { background: var(--accent); color: var(--on-accent); }
+.st-btn-primary:hover { background: var(--accent-press); }
+.st-btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.st-btn-secondary:hover { background: var(--surface-alt); }
+.st-btn-ghost { background: transparent; color: var(--accent-text); }
+.st-btn-ghost:hover { background: var(--accent-soft); }
+.st-btn:disabled { opacity: .45; cursor: not-allowed; }
+.st-btn:focus-visible, .st-slot:focus-visible, .st-tab:focus-visible, .st-card-action:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Märke */
+.st-badge { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 11px; line-height: 18px; font-weight: 600; padding: 0 var(--space-2);
+  border-radius: var(--radius-sm); background: var(--surface-alt); color: var(--ink); white-space: nowrap; }
+.st-badge-accent, .st-badge-account { background: var(--accent-soft); color: var(--accent-text); }
+.st-badge-success { background: transparent; color: var(--success); box-shadow: inset 0 0 0 1px var(--success); }
+.st-badge-warning { background: transparent; color: var(--warning); box-shadow: inset 0 0 0 1px var(--warning); }
+.st-badge-danger { background: transparent; color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.st-badge-member { background: var(--tier-member); color: #ffffff; }
+.st-badge-public { background: var(--surface-alt); color: var(--muted); }
+
+/* Nivåmarkör */
+.st-plate { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.st-plate i { width: 22px; height: 22px; border-radius: var(--radius-full); border: 6px solid var(--muted); flex: none; }
+.st-plate-konto i { border-color: var(--tier-account); }
+.st-plate-medlem i { border-color: var(--tier-member); }
+
+/* Ordmärke */
+.st-wordmark { font-family: var(--font-display); font-weight: 900; font-stretch: 110%; font-size: 22px; letter-spacing: -.03em; color: var(--ink); display: inline-flex; align-items: center; gap: var(--space-2); }
+.st-mark { height: 1.05em; width: auto; flex: none; }
+.st-wordmark em { font-style: normal; color: var(--accent-text); }
+.st-wordmark-lbx { font-family: var(--font-lbx-display); font-weight: 400; font-stretch: 100%; letter-spacing: .04em; text-transform: uppercase; font-size: 26px; }
+.st-wordmark-lbx img { border-radius: var(--radius-sm); }
+
+/* Kort */
+.st-card { display: flex; flex-direction: column; gap: var(--space-1); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4); text-align: left; font: inherit; }
+.st-card-action { cursor: pointer; }
+.st-card-action:hover { border-color: var(--line-strong); }
+.st-card-featured { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.st-card-featured .st-eyebrow { color: var(--on-accent); opacity: .85; }
+.st-eyebrow { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.st-card-title { font-family: var(--st-display); font-weight: var(--st-display-weight); font-stretch: var(--st-display-stretch); text-transform: var(--st-display-case); font-size: 18px; line-height: 1.2; }
+[data-theme="lerumsboxen"] .st-card-title { font-size: 22px; letter-spacing: .03em; }
+.st-card-body { font-size: 14px; line-height: 20px; }
+
+/* Dagens pass */
+.st-workout { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.st-workout .st-eyebrow { color: var(--on-accent); opacity: .85; }
+.st-workout-title { font-family: var(--st-display); font-weight: var(--st-display-weight); font-stretch: var(--st-display-stretch); text-transform: var(--st-display-case); font-size: 24px; line-height: 1.1; letter-spacing: .02em; }
+.st-workout ol { margin: var(--space-2) 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--st-ui); font-size: 15px; line-height: 20px; }
+
+/* PR-ruta */
+.st-stat-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 24px; line-height: 28px; }
+.st-stat-value small { font-size: 14px; color: var(--muted); font-weight: 400; }
+.st-stat-delta { font-family: var(--font-mono); font-size: 12px; color: var(--success); }
+
+/* Tidsluckor */
+.st-slots { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.st-slot { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; min-width: 64px; height: 44px; padding: 0 var(--space-3);
+  border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--surface-alt); color: var(--ink); cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+.st-slot small { font-size: 10px; font-weight: 400; color: var(--muted); }
+.st-slot.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.st-slot:disabled { cursor: not-allowed; opacity: .6; text-decoration: line-through; }
+
+/* Flikrad */
+.st-tabbar { display: flex; justify-content: space-around; gap: var(--space-1); background: var(--surface); border-top: 1px solid var(--line); padding: var(--space-2) var(--space-2) var(--space-3); }
+.st-tab { flex: 1; display: flex; flex-direction: column; align-items: center; gap: var(--space-1); background: none; border: 0; padding: var(--space-1); min-height: 44px;
+  font-family: var(--st-ui); font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: var(--radius-sm); }
+[data-theme="lerumsboxen"] .st-tab { text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+.st-tab i { width: 18px; height: 4px; border-radius: var(--radius-full); background: transparent; }
+.st-tab.is-on { color: var(--accent-text); }
+.st-tab.is-on i { background: var(--accent); }
+
+/* Låst innehåll */
+.st-locked { display: flex; gap: var(--space-3); align-items: flex-start; border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); padding: var(--space-4); color: var(--muted); font-size: 14px; line-height: 20px; }
+.st-locked p { margin: 0 0 var(--space-2); }
+.st-locked-icon { width: 14px; height: 12px; margin-top: 6px; border: 2px solid var(--muted); border-radius: 2px; position: relative; flex: none; }
+.st-locked-icon::before { content: ""; position: absolute; left: 1px; bottom: 100%; width: 8px; height: 7px; border: 2px solid var(--muted); border-bottom: 0; border-radius: 6px 6px 0 0; }
+
+/* Avsändare */
+.st-powered { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.st-powered b { color: var(--ink); font-weight: 600; }

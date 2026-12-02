@@ -1,0 +1,111 @@
+/* Genererad från designsystemet Starkaste (tokens.json). Ändra i designsystemet, inte här. */
+
+:root,
+[data-theme="starkaste"] {
+  --bg: #f3f4f2;
+  --surface: #ffffff;
+  --surface-alt: #e9ebe8;
+  --line: #dcdfe0;
+  --line-strong: #8a9098;
+  --ink: #14161a;
+  --muted: #5d636b;
+  --accent: #1d57c9;
+  --accent-press: #16449e;
+  --on-accent: #ffffff;
+  --accent-text: #1d57c9;
+  --accent-soft: #e4ecfb;
+  --success: #1a7a43;
+  --warning: #8a5a00;
+  --danger: #b3261e;
+  --focus: #1d57c9;
+  --tier-member: #d4001b;
+  --tier-account: #1d57c9;
+  --shadow-sheet: 0 12px 32px -16px rgba(20,22,26,0.35);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0f1114;
+    --surface: #171a1f;
+    --surface-alt: #1f232a;
+    --line: #2a2f36;
+    --line-strong: #6b737e;
+    --ink: #eef0f2;
+    --muted: #9aa1aa;
+    --accent: #5b8ff0;
+    --accent-press: #7ba6f5;
+    --on-accent: #0f1114;
+    --accent-text: #8fb3ff;
+    --accent-soft: #18243b;
+    --success: #3fbf74;
+    --warning: #f0bf3a;
+    --danger: #ff8a80;
+    --focus: #8fb3ff;
+    --tier-member: #d4001b;
+    --tier-account: #1d57c9;
+    --shadow-sheet: 0 12px 32px -12px rgba(0,0,0,0.6);
+    color-scheme: dark;
+  }
+}
+
+[data-theme="starkaste-dark"] {
+  --bg: #0f1114;
+  --surface: #171a1f;
+  --surface-alt: #1f232a;
+  --line: #2a2f36;
+  --line-strong: #6b737e;
+  --ink: #eef0f2;
+  --muted: #9aa1aa;
+  --accent: #5b8ff0;
+  --accent-press: #7ba6f5;
+  --on-accent: #0f1114;
+  --accent-text: #8fb3ff;
+  --accent-soft: #18243b;
+  --success: #3fbf74;
+  --warning: #f0bf3a;
+  --danger: #ff8a80;
+  --focus: #8fb3ff;
+  --tier-member: #d4001b;
+  --tier-account: #1d57c9;
+  --shadow-sheet: 0 12px 32px -12px rgba(0,0,0,0.6);
+  color-scheme: dark;
+}
+
+[data-theme="lerumsboxen"] {
+  --bg: #0b0b0d;
+  --surface: #16161a;
+  --surface-alt: #101013;
+  --line: #232328;
+  --line-strong: #6a6a74;
+  --ink: #f2f2f4;
+  --muted: #808088;
+  --accent: #e8001d;
+  --accent-press: #b0001a;
+  --on-accent: #ffffff;
+  --accent-text: #ff4d5e;
+  --accent-soft: #2a0d12;
+  --success: #22c55e;
+  --warning: #f0bf3a;
+  --danger: #ff8a80;
+  --focus: #f2f2f4;
+  --tier-member: #d4001b;
+  --tier-account: #1d57c9;
+  --shadow-sheet: 0 12px 32px -12px rgba(0,0,0,0.7);
+  color-scheme: dark;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+}
