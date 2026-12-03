@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Öppna http://localhost:3000. Utan Supabase-inställningar körs allt med exempeldata, och `/app` har en växlare mellan Starkaste-läget och Lerumsboxen-läget.
+Öppna http://localhost:3000 (eller kör `npm run dev -- --port 3100`, som är porten Supabase är inställt på). Utan Supabase-inställningar körs allt med exempeldata, och `/app` har en växlare mellan Starkaste-läget och Lerumsboxen-läget.
 
 ## Struktur
 
@@ -53,12 +53,14 @@ category: Ben
 
 Alla tre har gratisnivåer som räcker under byggfasen.
 
-1. **GitHub:** skapa ett privat repo på ditt personliga konto (till exempel `starkaste`) och pusha koden dit. Vercels gratisnivå kan inte bygga från privata repon som ägs av en organisation.
-2. **Supabase:** skapa ett projekt i regionen *North EU (Stockholm)*.
-   - Kör `supabase/migrations/20261125120000_init.sql` i SQL Editor.
-   - Under Authentication → URL Configuration: lägg till `http://localhost:3000/auth/callback` och Vercel-adressen + `/auth/callback` som Redirect URLs.
+1. **GitHub:** repot ligger på https://github.com/Lerumsboxen/starkaste. Vercels gratisnivå kan inte bygga från privata repon som ägs av en organisation.
+2. **Supabase:** projektet ligger i Frankfurt (eu-central-1).
+   - Kör filerna i `supabase/migrations/` i namnordning i Supabases **SQL Editor** i webbläsaren. Använd inte DB Pro eller andra klienter som delar upp skriptet vid semikolon: funktionerna går då sönder.
+   - Under Authentication → URL Configuration: Site URL `http://localhost:3100`, och Redirect URLs `http://localhost:3100/**` plus Vercel-adressen + `/**`.
    - Kopiera `.env.example` till `.env.local` och fyll i Project URL och Publishable key.
-   - Logga in en gång, och gör dig sedan till admin med raden längst ner i migrationsfilen.
-3. **Vercel:** importera repot, välj regionen Stockholm (arn1) och lägg in samma två variabler under Environment Variables.
+   - Logga in en gång, och gör dig sedan till admin med raden längst ner i den första migrationsfilen.
+3. **Vercel:** importera repot, välj regionen Frankfurt (fra1) så att servrarna står nära databasen, och lägg in samma två variabler under Environment Variables.
+
+Supabases inbyggda mejl skickar bara ett par inloggningslänkar i timmen per projekt. Resend kopplas på för att ta bort den gränsen.
 
 Stripe och Resend kopplas på i nästa steg.

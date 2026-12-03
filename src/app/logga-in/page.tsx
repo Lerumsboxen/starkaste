@@ -33,6 +33,18 @@ export default function LoginPage({ searchParams }: PageProps<"/logga-in">) {
 async function Status({ searchParams }: { searchParams: PageProps<"/logga-in">["searchParams"] }) {
   const { skickat, fel } = await searchParams;
   if (skickat) return <p className="notice notice-success" role="status">Länken är skickad. Kolla din inkorg.</p>;
+  if (fel === "lank")
+    return (
+      <p className="notice notice-danger" role="alert">
+        Inloggningslänken har gått ut eller redan använts. Skicka en ny och klicka på den en gång, i samma webbläsare.
+      </p>
+    );
+  if (fel === "grans")
+    return (
+      <p className="notice notice-danger" role="alert">
+        Vi har skickat för många inloggningslänkar på kort tid. Vänta en stund och försök igen.
+      </p>
+    );
   if (fel) return <p className="notice notice-danger" role="alert">Länken kunde inte skickas. Kontrollera adressen och försök igen.</p>;
   return null;
 }

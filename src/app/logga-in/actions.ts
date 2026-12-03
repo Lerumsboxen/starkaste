@@ -14,5 +14,10 @@ export async function sendLoginLink(formData: FormData) {
     email,
     options: { emailRedirectTo: `${origin}/auth/callback` },
   });
-  redirect(error ? "/logga-in?fel=1" : "/logga-in?skickat=1");
+  if (error) {
+    console.error("Inloggningslänk kunde inte skickas:", error.status, error.code, error.message);
+    // 429: Supabase spärrar fler mejl en stund (gränsen är låg tills vi har egen mejltjänst).
+    redirect(error.status === 429 ? "/logga-in?fel=grans" : "/logga-in?fel=1");
+  }
+  redirect("/logga-in?skickat=1");
 }
