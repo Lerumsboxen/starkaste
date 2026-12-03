@@ -39,6 +39,9 @@ async function AppContent({ searchParams }: { searchParams: PageProps<"/app">["s
             <Link href="/app">Starkaste</Link>·<Link href="/app?lage=lerumsboxen">Lerumsboxen</Link>
           </div>
         ) : null}
+        {viewer.state === "signed-in" && viewer.isAdmin ? (
+          <Link className="demo-switch" href="/admin">Admin: hantera medlemslistan →</Link>
+        ) : null}
         {mode === "lerumsboxen" ? <MemberHome /> : <StarkasteHome />}
       </main>
       <TabBar
